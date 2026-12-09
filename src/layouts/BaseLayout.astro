@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@/styles/global.css';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import ThemeScript from '@/components/ThemeScript.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { site } from '@/config/site';
+import { absoluteUrl, withBase } from '@/lib/url';
+
+interface Props {
+  /** Page title. The site name is appended unless this is the home page. */
+  title?: string;
+  description?: string;
+  /** Absolute or root-relative path to a 1200×630 social image. */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  /** Keep thin or private pages out of search results. */
+  noindex?: boolean;
+  /** Set to false on pages served at any URL, such as the 404, so they do not claim a canonical address. */
+  canonical?: boolean;
+  /** Extra JSON-LD for this page, e.g. a BlogPosting. WebSite is always included. */
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description = site.description, ogImage = site.ogImage, ogType = 'website', noindex = false, canonical: hasCanonical = true, jsonLd } = Astro.props;
+
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
+// Astro.url.pathname already includes `base` and, with trailingSlash: 'always', the trailing slash.
+const canonical = new URL(Astro.url.pathname, import.meta.env.SITE ?? site.url).href;
+const ogImageUrl = absoluteUrl(ogImage);
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  description: site.description,
+  url: absoluteUrl('/'),
+  inLanguage: site.locale.replace('_', '-'),
+};
+// Only advertise the feed when the project has one (the Lite package does not).
+const hasRss = Object.keys(import.meta.glob('/src/pages/rss.xml.ts')).length > 0;
+const structuredData = [websiteLd, ...(jsonLd ? [jsonLd] : [])];
+---
+
+<!doctype html>
+<html lang={site.locale.split('_')[0]} data-palette={site.theme.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {hasCanonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {hasCanonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {hasRss && <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href={withBase('/rss.xml')} />}
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="fixed left-4 top-3 z-[60] -translate-y-24 rounded-[var(--radius-control)] bg-accent px-4 py-3 font-semibold text-accent-ink transition-transform focus-visible:translate-y-0"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

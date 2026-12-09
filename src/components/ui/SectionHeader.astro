@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** Small mono label above the title, e.g. a section number or topic. */
+  eyebrow?: string;
+  title: string;
+  /** Optional supporting paragraph. Keep it under ~40 words. */
+  lede?: string;
+  level?: 'h1' | 'h2' | 'h3';
+  align?: 'start' | 'center';
+  id?: string;
+  class?: string;
+}
+
+const { eyebrow, title, lede, level: Heading = 'h2', align = 'start', id, class: className } = Astro.props;
+---
+
+<header class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center', className]}>
+  {eyebrow && <p class="mb-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-text">{eyebrow}</p>}
+  <Heading id={id} class="text-3xl font-semibold text-text sm:text-4xl">
+    {title}
+  </Heading>
+  {lede && <p class="mt-4 text-lg text-muted">{lede}</p>}
+</header>

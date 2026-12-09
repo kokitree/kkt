@@ -1,0 +1,115 @@
+/*
+ * Palette presets.
+ *
+ * Each preset defines the same set of role tokens for light and dark mode.
+ * Components only ever use the roles (bg, surface, text, accent...), never raw
+ * hex values, so adding a fourth palette means copying one block below and
+ * adding its id to PALETTES in src/config/site.ts.
+ *
+ * Every pair that carries text is checked against WCAG AA by
+ * `npm run check:contrast`. Run it after changing any value here.
+ *
+ * Roles
+ *   bg            page background
+ *   surface       cards, header, raised panels
+ *   surface-2     subtle fills: code blocks, table stripes, inactive chips
+ *   text          body copy and headings
+ *   muted         secondary copy (must still pass 4.5:1 on every surface)
+ *   border        hairlines between regions
+ *   border-strong input and control outlines (3:1 against bg)
+ *   accent        filled buttons and the one highlighted moment per view
+ *   accent-ink    text placed on top of accent
+ *   accent-text   accent used as link or label text on bg and surfaces
+ *   accent-soft   tinted background for badges and callouts
+ *   focus         focus ring
+ */
+
+/* Ember: warm paper, ink-brown type, a burnt vermilion signal. */
+[data-palette='ember'] {
+  --ld-bg: #f7f3ec;
+  --ld-surface: #fffdf9;
+  --ld-surface-2: #efe8dc;
+  --ld-text: #1d1a16;
+  --ld-muted: #5e5549;
+  --ld-border: #e2d9cb;
+  --ld-border-strong: #8f8270;
+  --ld-accent: #b23a12;
+  --ld-accent-ink: #ffffff;
+  --ld-accent-text: #a3360f;
+  --ld-accent-soft: #f6e2d6;
+  --ld-focus: #b23a12;
+}
+[data-palette='ember'][data-theme='dark'] {
+  --ld-bg: #161311;
+  --ld-surface: #1f1b18;
+  --ld-surface-2: #2a2420;
+  --ld-text: #f2ece4;
+  --ld-muted: #b3a89a;
+  --ld-border: #3a332d;
+  --ld-border-strong: #7a6d60;
+  --ld-accent: #f2895b;
+  --ld-accent-ink: #1a0d06;
+  --ld-accent-text: #f49b73;
+  --ld-accent-soft: #3a2218;
+  --ld-focus: #f49b73;
+}
+
+/* Fjord: cold harbour greys with a deep sea-teal signal. */
+[data-palette='fjord'] {
+  --ld-bg: #f2f5f5;
+  --ld-surface: #ffffff;
+  --ld-surface-2: #e4ebeb;
+  --ld-text: #0f1b1e;
+  --ld-muted: #4a5b60;
+  --ld-border: #d3dddd;
+  --ld-border-strong: #73888b;
+  --ld-accent: #0b6b64;
+  --ld-accent-ink: #ffffff;
+  --ld-accent-text: #0a635c;
+  --ld-accent-soft: #d5ebe8;
+  --ld-focus: #0b6b64;
+}
+[data-palette='fjord'][data-theme='dark'] {
+  --ld-bg: #0d1517;
+  --ld-surface: #142024;
+  --ld-surface-2: #1c2b30;
+  --ld-text: #e6efef;
+  --ld-muted: #9fb2b4;
+  --ld-border: #26383c;
+  --ld-border-strong: #5b7479;
+  --ld-accent: #5cc8b8;
+  --ld-accent-ink: #04201c;
+  --ld-accent-text: #6fd3c4;
+  --ld-accent-soft: #143a36;
+  --ld-focus: #6fd3c4;
+}
+
+/* Moss: lichen and field-notebook olive, quiet and outdoorsy. */
+[data-palette='moss'] {
+  --ld-bg: #f3f3ea;
+  --ld-surface: #fcfcf6;
+  --ld-surface-2: #e7e8d8;
+  --ld-text: #1b1f14;
+  --ld-muted: #535a45;
+  --ld-border: #d8dac6;
+  --ld-border-strong: #818768;
+  --ld-accent: #3f5a12;
+  --ld-accent-ink: #ffffff;
+  --ld-accent-text: #3f5a12;
+  --ld-accent-soft: #e2e9c8;
+  --ld-focus: #3f5a12;
+}
+[data-palette='moss'][data-theme='dark'] {
+  --ld-bg: #121410;
+  --ld-surface: #1a1d16;
+  --ld-surface-2: #23271e;
+  --ld-text: #eceee2;
+  --ld-muted: #a8ae98;
+  --ld-border: #31362a;
+  --ld-border-strong: #6c7458;
+  --ld-accent: #b3cb6e;
+  --ld-accent-ink: #182006;
+  --ld-accent-text: #bcd27e;
+  --ld-accent-soft: #2c3519;
+  --ld-focus: #bcd27e;
+}

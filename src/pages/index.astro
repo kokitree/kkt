@@ -1,0 +1,75 @@
+---
+/**
+ * LaunchDeck Astro Lite: a single coming-soon page with an Early Access form.
+ * Edit the headline and the `coming` list below, then set
+ * `waitlist.endpoint` in src/config/site.ts so signups reach you.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/components/ui/Card.astro';
+import Button from '@/components/ui/Button.astro';
+import WaitlistForm from '@/components/WaitlistForm.astro';
+import PaletteSwitcher from '@/components/PaletteSwitcher.astro';
+import { site } from '@/config/site';
+
+/** What the first release will include. Keep it to things you will really ship. */
+const coming = [
+  { title: 'Home, features and pricing pages', body: 'A full site around the product, driven by the same config file.' },
+  { title: 'Blog, docs and changelog', body: 'MDX content with an RSS feed, a docs sidebar and release notes.' },
+  { title: 'Privacy, terms and a 404', body: 'The pages payment providers ask for before they approve you.' },
+];
+
+/** Where the "Upgrade to Pro" link goes. Shown only while the demo switcher is on. */
+const proUrl = 'https://doyzfin.gumroad.com/l/launchdeck-astro';
+---
+
+<BaseLayout>
+  <section id="early-access" class="container-page grid gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pt-24" aria-labelledby="lite-title">
+    <div>
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-text">Coming soon</p>
+      <h1 id="lite-title" class="mt-4 text-display font-semibold text-text">{site.name} is almost ready.</h1>
+      <p class="mt-6 max-w-xl text-lg text-muted sm:text-xl">{site.description}</p>
+    </div>
+    <Card tone="raised" class="self-start sm:p-8">
+      <h2 class="text-2xl font-semibold">Request Early Access</h2>
+      <p class="mt-2 text-muted">Leave your email and hear the day it opens.</p>
+      <WaitlistForm class="mt-6" />
+    </Card>
+  </section>
+
+  <section id="whats-coming" class="border-y border-border bg-surface py-16" aria-labelledby="coming-title">
+    <div class="container-page">
+      <h2 id="coming-title" class="text-3xl font-semibold sm:text-4xl">What the first release includes</h2>
+      <ul class="mt-10 grid gap-8 md:grid-cols-3">
+        {
+          coming.map((item) => (
+            <li class="border-t-2 border-text pt-4">
+              <h3 class="text-xl font-semibold">{item.title}</h3>
+              <p class="mt-2 text-muted">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    site.theme.showPaletteSwitcher && (
+      <section class="container-page pt-16" aria-labelledby="upgrade-title">
+        <div class="grid gap-8 rounded-[var(--radius-panel)] bg-accent-soft p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <h2 id="upgrade-title" class="text-3xl font-semibold">Ready to sell, not just collect emails?</h2>
+            <p class="mt-3 text-lg text-text">
+              LaunchDeck Astro Pro adds the home, features and pricing pages, an MDX blog with RSS, docs, a changelog, legal
+              pages and a deployment guide for four hosts. One-time payment, 30-day refund.
+            </p>
+            <div class="mt-6">
+              <Button href={proUrl} rel="external" size="lg">Upgrade to Pro</Button>
+            </div>
+            <p class="mt-3 text-sm text-text">This panel disappears when you set <code class="font-mono">theme.showPaletteSwitcher</code> to false.</p>
+          </div>
+          <PaletteSwitcher />
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

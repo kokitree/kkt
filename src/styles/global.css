@@ -1,0 +1,259 @@
+@import 'tailwindcss';
+@import './palettes.css';
+
+/* Class-free dark variant driven by the data-theme attribute set in <head>. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Tailwind tokens map to the palette roles, so `bg-surface`, `text-muted`,
+ * `border-border` and friends follow whichever palette and mode are active.
+ */
+@theme inline {
+  --color-bg: var(--ld-bg);
+  --color-surface: var(--ld-surface);
+  --color-surface-2: var(--ld-surface-2);
+  --color-text: var(--ld-text);
+  --color-muted: var(--ld-muted);
+  --color-border: var(--ld-border);
+  --color-border-strong: var(--ld-border-strong);
+  --color-accent: var(--ld-accent);
+  --color-accent-ink: var(--ld-accent-ink);
+  --color-accent-text: var(--ld-accent-text);
+  --color-accent-soft: var(--ld-accent-soft);
+  --color-focus: var(--ld-focus);
+}
+
+@theme {
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Three radii only: controls, panels, and the one pill reserved for badges. */
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--ld-bg);
+    color: var(--ld-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background-color: var(--ld-accent);
+    color: var(--ld-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ld-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@layer components {
+  /* Prose links inside running text: always underlined, accent colored. */
+  .link {
+    color: var(--ld-accent-text);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--ld-accent-text) 45%, transparent);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+/* Long-form text for blog posts, docs and legal pages. */
+@layer components {
+  .prose {
+    max-width: 68ch;
+    color: var(--ld-text);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  /* `pretty` re-balances every line; on long articles that costs more main-thread time than it is worth. */
+  .prose p,
+  .prose li {
+    text-wrap: wrap;
+  }
+  .prose > * + * {
+    margin-top: 1.15em;
+  }
+  .prose h2 {
+    margin-top: 2.2em;
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+  .prose h3 {
+    margin-top: 1.8em;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose a {
+    color: var(--ld-accent-text);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--ld-accent-text) 45%, transparent);
+  }
+  .prose a:hover {
+    text-decoration-color: currentColor;
+  }
+  .prose strong {
+    font-weight: 650;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.4em;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.4em;
+  }
+  .prose li::marker {
+    color: var(--ld-muted);
+  }
+  .prose blockquote {
+    border-left: 3px solid var(--ld-border-strong);
+    padding-left: 1em;
+    color: var(--ld-muted);
+  }
+  .prose :not(pre) > code {
+    border-radius: 0.3rem;
+    background: var(--ld-surface-2);
+    padding: 0.1em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .prose pre {
+    overflow-x: auto;
+    border: 1px solid var(--ld-border);
+    border-radius: var(--radius-panel);
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose th,
+  .prose td {
+    border-bottom: 1px solid var(--ld-border);
+    padding: 0.55rem 0.9rem 0.55rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose th {
+    font-weight: 600;
+  }
+  .prose hr {
+    border-color: var(--ld-border);
+    margin-block: 2.5em;
+  }
+}
+
+/* Shiki "css-variables" theme, mapped to palette roles for CodePreview. */
+:root {
+  --astro-code-foreground: var(--ld-text);
+  --astro-code-background: var(--ld-surface-2);
+  --astro-code-token-keyword: var(--ld-accent-text);
+  --astro-code-token-string: var(--ld-text);
+  --astro-code-token-string-expression: var(--ld-text);
+  --astro-code-token-constant: var(--ld-accent-text);
+  --astro-code-token-function: var(--ld-text);
+  --astro-code-token-parameter: var(--ld-text);
+  --astro-code-token-punctuation: var(--ld-muted);
+  --astro-code-token-comment: var(--ld-muted);
+  --astro-code-token-link: var(--ld-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

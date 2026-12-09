@@ -1,0 +1,67 @@
+---
+/**
+ * Live palette preview for the demo site. Hidden when
+ * `theme.showPaletteSwitcher` is false in src/config/site.ts.
+ * The choice is stored per browser and read back by ThemeScript.
+ */
+import { PALETTES, site, type PaletteId } from '@/config/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const meta: Record<PaletteId, { label: string; hint: string }> = {
+  ember: { label: 'Ember', hint: 'Warm paper, vermilion' },
+  fjord: { label: 'Fjord', hint: 'Harbour grey, sea teal' },
+  moss: { label: 'Moss', hint: 'Lichen, field olive' },
+};
+
+// Swatches read the palette's own light tokens by scoping data-palette to the
+// swatch row, so they never drift from palettes.css.
+const swatchRoles = ['--ld-bg', '--ld-text', '--ld-accent'];
+---
+
+{
+  site.theme.showPaletteSwitcher && (
+    <fieldset class:list={['min-w-0', className]} data-palette-switcher data-default={site.theme.palette}>
+      <legend class="mb-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted">Palette</legend>
+      <div class="grid gap-2 sm:grid-cols-3">
+        {PALETTES.map((id) => (
+          <label class="group relative flex min-h-14 cursor-pointer items-center gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 transition-colors hover:border-border-strong has-[:checked]:border-accent has-[:checked]:ring-1 has-[:checked]:ring-accent has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
+            <input type="radio" name="palette" value={id} class="sr-only" checked={id === site.theme.palette} />
+            <span class="flex shrink-0 -space-x-1.5" aria-hidden="true" data-palette={id}>
+              {swatchRoles.map((role) => (
+                <span class="size-5 rounded-full border border-[var(--ld-border-strong)]" style={`background:var(${role})`} />
+              ))}
+            </span>
+            <span class="min-w-0 leading-tight">
+              <span class="block font-semibold text-text">{meta[id].label}</span>
+              <span class="block truncate text-xs text-muted">{meta[id].hint}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+<script>
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLFieldSetElement>('[data-palette-switcher]').forEach((switcher) => {
+    const inputs = switcher.querySelectorAll<HTMLInputElement>('input[name="palette"]');
+    inputs.forEach((input) => {
+      input.checked = input.value === root.dataset.palette;
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        root.dataset.palette = input.value;
+        try {
+          if (input.value === switcher.dataset.default) localStorage.removeItem('ld-palette');
+          else localStorage.setItem('ld-palette', input.value);
+        } catch {
+          /* Storage blocked: the preview still applies for this page view. */
+        }
+      });
+    });
+  });
+</script>

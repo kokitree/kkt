@@ -1,0 +1,184 @@
+---
+/**
+ * Early Access form. Static HTML plus a small script: it validates on the
+ * client, POSTs JSON to `site.waitlist.endpoint`, and reports every outcome
+ * in a live region. Without JavaScript it still POSTs a regular form.
+ */
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/config/site';
+
+interface Props {
+  /** Unique prefix when more than one form is on a page. */
+  id?: string;
+  class?: string;
+}
+
+const { id = 'waitlist', class: className } = Astro.props;
+const endpoint = site.waitlist.endpoint;
+---
+
+<form
+  class:list={['grid gap-5', className]}
+  action={endpoint ?? undefined}
+  method="post"
+  novalidate
+  data-waitlist-form
+  data-endpoint={endpoint ?? ''}
+  aria-describedby={`${id}-promise`}
+>
+  <div class="grid gap-2">
+    <label for={`${id}-email`} class="font-semibold text-text">Email address</label>
+    <input
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+      required
+      maxlength="254"
+      placeholder="you@yourproduct.com"
+      aria-describedby={`${id}-email-error`}
+      class="min-h-12 w-full rounded-[var(--radius-control)] border border-border-strong bg-bg px-4 text-base text-text placeholder:text-muted aria-[invalid=true]:border-2 aria-[invalid=true]:border-accent-text"
+    />
+    <p id={`${id}-email-error`} class="hidden text-sm font-medium text-accent-text" data-error-for="email"></p>
+  </div>
+
+  <div class="grid gap-2">
+    <label for={`${id}-project`} class="font-semibold text-text">
+      What are you launching? <span class="font-normal text-muted">(optional)</span>
+    </label>
+    <input
+      id={`${id}-project`}
+      name="project"
+      type="text"
+      maxlength="120"
+      autocomplete="off"
+      placeholder="A Notion template, a CLI, a small SaaS…"
+      class="min-h-12 w-full rounded-[var(--radius-control)] border border-border-strong bg-bg px-4 text-base text-text placeholder:text-muted"
+    />
+  </div>
+
+  <!-- Bots fill every field; people never see this one. -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${id}-website`}>Leave this empty</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+    <Button type="submit" size="lg" data-submit>
+      <span data-label>Request Early Access</span>
+    </Button>
+    <p id={`${id}-promise`} class="text-sm text-muted">{site.waitlist.promise}</p>
+  </div>
+
+  <div data-status role="status" aria-live="polite" class="empty:hidden"></div>
+</form>
+
+<script>
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  type Tone = 'success' | 'error' | 'info';
+
+  const statusClasses: Record<Tone, string> = {
+    success: 'rounded-[var(--radius-control)] border-2 border-accent bg-accent-soft p-4 text-text',
+    error: 'rounded-[var(--radius-control)] border-2 border-text bg-surface-2 p-4 text-text',
+    info: 'rounded-[var(--radius-control)] border border-border-strong bg-surface p-4 text-text',
+  };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]')) {
+    const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const emailError = form.querySelector<HTMLElement>('[data-error-for="email"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = submit.querySelector<HTMLElement>('[data-label]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const endpoint = form.dataset.endpoint ?? '';
+    let touched = false;
+
+    const showStatus = (tone: Tone, title: string, body: string) => {
+      status.className = statusClasses[tone];
+      status.innerHTML = '';
+      const strong = document.createElement('p');
+      strong.className = 'font-semibold';
+      strong.textContent = title;
+      const text = document.createElement('p');
+      text.className = 'mt-1 text-[0.95rem]';
+      text.textContent = body;
+      status.append(strong, text);
+    };
+
+    const validate = (): boolean => {
+      const value = email.value.trim();
+      let message = '';
+      if (!value) message = 'Enter your email address so we can tell you when checkout opens.';
+      else if (!EMAIL.test(value)) message = 'That address is missing something. Check it looks like name@example.com.';
+      email.setAttribute('aria-invalid', String(Boolean(message)));
+      emailError.textContent = message;
+      emailError.classList.toggle('hidden', !message);
+      return !message;
+    };
+
+    email.addEventListener('blur', () => {
+      if (email.value.trim()) touched = true;
+      if (touched) validate();
+    });
+    email.addEventListener('input', () => {
+      if (touched) validate();
+    });
+
+    const setBusy = (busy: boolean) => {
+      submit.disabled = busy;
+      submit.setAttribute('aria-disabled', String(busy));
+      submit.classList.toggle('opacity-70', busy);
+      submit.classList.toggle('cursor-wait', busy);
+      label.textContent = busy ? 'Sending…' : 'Request Early Access';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      touched = true;
+      if (!validate()) {
+        email.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      // Honeypot filled: pretend it worked, send nothing.
+      if (String(data.get('website') ?? '')) {
+        showStatus('success', 'You are on the list.', 'Check your inbox for a confirmation.');
+        return;
+      }
+
+      if (!endpoint) {
+        showStatus(
+          'info',
+          'Signups are not connected yet.',
+          'Your address looks right, but this site has no waitlist endpoint configured, so nothing was sent. Site owner: set waitlist.endpoint in src/config/site.ts.',
+        );
+        return;
+      }
+
+      setBusy(true);
+      status.className = '';
+      status.textContent = '';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            email: email.value.trim(),
+            project: String(data.get('project') ?? '').trim(),
+            source: window.location.pathname,
+          }),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        form.reset();
+        touched = false;
+        showStatus('success', 'You are on the list.', 'The next email you get from us is the one that says checkout is open.');
+      } catch {
+        showStatus('error', 'That did not go through.', 'Your connection or our signup service had a problem. Your email is still in the field, so try again in a moment.');
+      } finally {
+        setBusy(false);
+      }
+    });
+  }
+</script>

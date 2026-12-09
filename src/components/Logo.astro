@@ -1,0 +1,17 @@
+---
+/**
+ * Brand mark: a launch ramp drawn on a deck plate. Swap this file for your
+ * own SVG; it inherits the accent color so it follows the active palette.
+ */
+interface Props {
+  size?: number;
+}
+const { size = 28 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" class="shrink-0">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="var(--ld-accent)"></rect>
+  <path d="M8 22h16" stroke="var(--ld-accent-ink)" stroke-width="2.4" stroke-linecap="round"></path>
+  <path d="M9.5 18.5 21 9" stroke="var(--ld-accent-ink)" stroke-width="2.4" stroke-linecap="round"></path>
+  <path d="M15.5 9H21v5.5" fill="none" stroke="var(--ld-accent-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

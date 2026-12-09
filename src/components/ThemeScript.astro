@@ -1,0 +1,36 @@
+---
+/**
+ * Runs before first paint to set data-theme and data-palette on <html>.
+ * It must stay inline and synchronous: deferring it brings back the flash
+ * of the wrong theme. Keep it tiny; it ships on every page.
+ */
+import { PALETTES, site } from '@/config/site';
+
+const config = {
+  defaultMode: site.theme.defaultMode,
+  allowPaletteOverride: site.theme.showPaletteSwitcher,
+  palettes: PALETTES,
+};
+---
+
+<script is:inline define:vars={{ config }}>
+  var root = document.documentElement;
+  var mode = null;
+  var palette = null;
+  try {
+    mode = localStorage.getItem('ld-mode');
+    palette = localStorage.getItem('ld-palette');
+  } catch (e) {}
+  if (mode !== 'light' && mode !== 'dark') {
+    mode =
+      config.defaultMode === 'system'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+        : config.defaultMode;
+  }
+  root.dataset.theme = mode;
+  if (config.allowPaletteOverride && config.palettes.indexOf(palette) > -1) {
+    root.dataset.palette = palette;
+  }
+</script>

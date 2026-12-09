@@ -1,0 +1,42 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+  /** File name shown in the header, e.g. "src/config/site.ts". */
+  filename: string;
+  code: string;
+  lang?: 'ts' | 'js' | 'astro' | 'css' | 'json' | 'bash' | 'md';
+  class?: string;
+}
+
+const { filename, code, lang = 'ts', class: className } = Astro.props;
+---
+
+<figure class:list={['overflow-hidden rounded-[var(--radius-panel)] border border-border bg-surface-2', className]}>
+  <figcaption class="flex min-h-11 items-center gap-2 border-b border-border px-4 font-mono text-xs text-muted">
+    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke-linejoin="round"></path>
+      <path d="M14 3v5h5"></path>
+    </svg>
+    <span class="truncate">{filename}</span>
+  </figcaption>
+  <Code code={code} lang={lang} theme="css-variables" wrap class="code-preview" />
+</figure>
+
+<style>
+  .code-preview {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+    /* Long lines wrap instead of hiding behind a scrollbar; indentation is kept. */
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  @media (min-width: 640px) {
+    .code-preview {
+      font-size: 0.875rem;
+    }
+  }
+</style>
