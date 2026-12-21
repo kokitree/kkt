@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { withBase } from '@/lib/url';
+---
+<BaseLayout title="Inkline theme" description="Inkline is a free, writer-first Astro blog theme with MDX, search and dark mode.">
+  <article class="container-page max-w-3xl py-14">
+    <h1 class="text-4xl font-semibold">Inkline</h1>
+    <p class="mt-4 text-lg text-muted">A minimal blog theme for writers. One column, nothing to configure before your first post.</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <Button href="/start-here">Set it up</Button>
+      <Button href="https://inkline.kokitree.com" variant="secondary">Live demo</Button>
+      <Button href="https://github.com/kokitree/Inkline" variant="secondary">GitHub</Button>
+    </div>
+    <div class="mt-10 grid gap-4"><img src={withBase("/themes/inkline-light.png")} alt="Inkline home page in light mode" width="1200" height="750" class="w-full rounded-[var(--radius-panel)] border border-border" /><img src={withBase("/themes/inkline-dark.png")} alt="Inkline home page in dark mode" width="1200" height="750" class="w-full rounded-[var(--radius-panel)] border border-border" /></div>
+    <h2 class="mt-10 text-2xl font-semibold">What you get</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5">
+      <li>Markdown and MDX posts, tags and a yearly archive</li>
+      <li>Light and dark modes, plus reader controls for text size and typeface</li>
+      <li>Search, table of contents and a copy button on code</li>
+      <li>RSS, sitemap and social preview images</li>
+    </ul>
+    <h2 class="mt-10 text-2xl font-semibold">Quick start</h2>
+    <pre class="mt-4 overflow-x-auto rounded-[var(--radius-control)] bg-surface-2 p-4"><code>npm create astro@latest -- --template kokitree/Inkline</code></pre>
+  </article>
+</BaseLayout>

@@ -108,107 +108,29 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: 'LaunchDeck Astro',
-  tagline: 'A coming-soon page for your next product',
-  description:
-    'LaunchDeck Astro is an Astro 7 and Tailwind CSS v4 starter for indie SaaS and micro-products: landing page, pricing, waitlist and blog, rebranded from one config file.',
-  // Your production domain. Replace before you deploy: it feeds canonical URLs, OpenGraph, the sitemap and RSS.
-  url: 'https://example.com',
+  name: 'Kokitree',
+  tagline: 'Start your Astro site with a theme',
+  description: 'Free, open-source Astro themes and plain-language guides to help you pick a theme, launch your site and grow it.',
+  url: 'https://kokitree.com',
   locale: 'en_US',
   ogImage: '/og-default.png',
-
-  theme: {
-    palette: 'ember',
-    defaultMode: 'system',
-    showPaletteSwitcher: true,
-    hero: 'default',
-  },
-
-  // Lite is a single page, so there is nothing to link to yet.
-  nav: [],
-
-  footerLinks: [],
-
-  cta: {
-    primary: {
-      label: 'Request Early Access',
-      href: '#early-access',
-      note: 'One email when checkout opens. Nothing before it.',
-    },
-    secondary: {
-      label: 'See what is coming',
-      href: '#whats-coming',
-    },
-  },
-
-  // Checkout links below are the LaunchDeck Astro seller's Gumroad pages, kept so the demo works.
-  // Replace every `href` with your own checkout URL (or set it to null to show "Checkout opens at launch").
-  pricing: [
-    {
-      id: 'lite',
-      name: 'Lite',
-      price: '$0+',
-      priceNote: 'pay what you want',
-      summary: 'A single waitlist page to test demand before you build.',
-      features: [
-        'Waitlist and coming-soon page',
-        'All three palettes, light and dark',
-        'Central config file',
-        'MIT license',
-      ],
-      href: 'https://doyzfin.gumroad.com/l/launchdeck-lite',
-      ctaLabel: 'Get Lite',
-    },
-    {
-      id: 'pro',
-      name: 'Pro',
-      price: '$29',
-      priceNote: 'one-time, free updates for this version',
-      summary: 'The full launch site for one product you sell.',
-      features: [
-        'Home, features, pricing and waitlist pages',
-        'MDX blog with RSS and social cards',
-        'Docs, changelog, privacy and terms pages',
-        'Deployment guide for Cloudflare Pages, GitHub Pages, Vercel and Netlify',
-        'Commercial license for one product',
-      ],
-      href: 'https://doyzfin.gumroad.com/l/launchdeck-astro',
-      ctaLabel: 'Get Pro',
-      highlight: { reason: 'Covers everything a single product needs to launch and take payments.' },
-    },
-    {
-      id: 'agency',
-      name: 'Agency',
-      price: '$49',
-      priceNote: 'one-time, free updates for this version',
-      summary: 'Everything in Pro, licensed for client work.',
-      features: [
-        'Everything in Pro',
-        'Two extra hero and layout variants',
-        'Social card and OG image kit',
-        'Unlimited client projects',
-      ],
-      href: 'https://doyzfin.gumroad.com/l/launchdeck-astro',
-      ctaLabel: 'Get Agency',
-    },
+  theme: { palette: 'ember', defaultMode: 'system', showPaletteSwitcher: false, hero: 'default' },
+  nav: [
+    { label: 'Themes', href: '/themes' },
+    { label: 'Start here', href: '/start-here' },
   ],
-
-  waitlist: {
-    endpoint: null,
-    promise: 'One email when checkout opens. Nothing before it.',
+  footerLinks: [{ label: 'Need it custom?', href: '/custom' }],
+  cta: {
+    primary: { label: 'Browse themes', href: '/themes' },
+    secondary: { label: 'Start here', href: '/start-here' },
   },
-
-  social: [],
-
-  legal: {
-    owner: 'LaunchDeck Astro',
-    // REPLACE THIS with your own address before you deploy. It is the kit seller's
-    // support address, and the build prints a warning while it is still here.
-    contactEmail: 'alfin.for.work97@gmail.com',
-    lastUpdated: '2026-12-09',
-  },
-
-  footer: {
-    note: 'Static HTML, no tracking scripts, one config file to rebrand.',
-  },
+  pricing: [],
+  waitlist: { endpoint: null, promise: '' },
+  social: [
+    { platform: 'github', label: 'GitHub', href: 'https://github.com/kokitree' },
+    { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/kokitree/' },
+    { platform: 'email', label: 'Email', href: 'mailto:hello@kokitree.com' },
+  ],
+  legal: { owner: 'Kokitree', contactEmail: 'hello@kokitree.com', lastUpdated: '2026-12-21' },
+  footer: { note: 'Made in Phnom Penh.' },
 };
