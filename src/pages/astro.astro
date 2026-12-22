@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+---
+<BaseLayout title="Astro?" description="Kokitree can tailor a theme or build your site.">
+  <section class="container-page max-w-3xl py-14">
+    <h1 class="text-4xl font-semibold">Why you should start a new blog with Astro</h1>
+    <p class="mt-4 text-lg">Starting a new blog with **Astro** gives you the simplicity and speed of a classic static site combined with modern developer ergonomics—without the bloat of app-first frameworks like Next.js or the maintenance overhead of WordPress.
+
+### 1. Zero JavaScript by Default (Unmatched Speed & SEO)
+
+Unlike React-based frameworks that ship a heavy JavaScript runtime to the browser just to render text, Astro compiles your pages to pure static HTML and CSS at build time.
+
+* **Instant page loads:** Typical blog pages stay tiny (often under 15KB of page weight excluding fonts), keeping Core Web Vitals and Lighthouse performance scores near 100 out of the box.
+* **Better SEO:** Search engines immediately see pre-rendered HTML, and fast load times directly benefit rankings.
+
+### 2. Islands Architecture for Selective Interactivity
+
+When a blog post actually needs interactivity—like a search bar, a newsletter signup form, an audio player, or a photo lightbox—you opt in strictly for that component using Astro's **Islands Architecture**. Only that specific "island" loads JavaScript while the rest of your article remains lightweight static HTML.
+
+### 3. First-Class Content Collections & MDX
+
+Astro was purpose-built for content-driven publishing.
+
+* **Type-safe Markdown:** With **Content Collections**, you define a schema (using Zod) for your frontmatter—titles, publish dates, tags, cover images—and Astro validates every post at build time so broken metadata never goes live.
+* **MDX support:** You can write posts in plain Markdown while dropping interactive UI components directly into the middle of an article.
+
+### 4. Built-in Blogging Essentials
+
+Instead of hunting down third-party plugins for basic publishing features, Astro includes or officially maintains almost everything a blog needs:
+
+* **Image optimization:** Built-in responsive image resizing and format optimization at build time.
+* **Automatic Sitemaps & RSS:** Official one-line integrations (`@astrojs/sitemap`, RSS feeds) update automatically every time you publish.
+* **View Transitions:** Smooth, app-like navigation animations between pages without turning your blog into a heavy single-page application.
+* **Framework-agnostic:** If you ever want to pull in a React, Vue, or Svelte component, you can use them side by side in the same project.
+
+### 5. Zero Server Maintenance & Free Global Hosting
+
+Because an Astro blog outputs static files (`dist/`), there is no database to secure, no plugin updates that break your layout, and no monthly server bill. Connecting your GitHub repository to platforms like Cloudflare Pages or Vercel deploys your site to a global edge network for free whenever you push a new Markdown file.
+
+### When *not* to choose Astro
+
+If your project requires heavy client-side state, real-time dashboards, complex user authentication, or built-in e-commerce/comment backends out of the box, an app-first framework like Next.js—or a traditional CMS like WordPress—will save you time. For a pure writing, photography, or publication-focused blog, though, Astro is hard to beat.</p>
+    <div class="mt-8"><Button href="mailto:hello@kokitree.com?subject=Custom%20site">Email us</Button></div>
+  </section>
+</BaseLayout>
