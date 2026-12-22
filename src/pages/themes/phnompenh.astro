@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout
+  title="Phnom Penh theme"
+  description="Phnom Penh is a minimal Astro photoblog theme for street, travel and story photographers, with night mode, EXIF and uncropped images."
+>
+  <article class="container-page max-w-3xl py-14">
+    <h1 class="text-4xl font-semibold">Phnom Penh</h1>
+    <p class="mt-4 text-lg text-muted">
+      A quiet photoblog theme for street, travel and story photographers. One column, night mode
+      first.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <Button href="/start-here">Set it up</Button>
+      <Button href="https://phnompenh.kokitree.com" variant="secondary">Live demo</Button>
+      <Button href="https://github.com/kokitree/phnom-penh-astro-theme" variant="secondary">
+        GitHub
+      </Button>
+    </div>
+
+    <div class="mt-10 grid gap-4">
+      <img
+        src={withBase('/themes/phnom-penh-dark.png')}
+        alt="Phnom Penh home page in night mode"
+        width="1200"
+        height="750"
+        class="w-full rounded-[var(--radius-panel)] border border-border"
+      />
+    </div>
+
+    <h2 class="mt-10 text-2xl font-semibold">You came back with photos, not a weekend for setup</h2>
+    <p class="mt-4">
+      Phnom Penh puts your pictures first and keeps the rest out of the way. Point one command at a
+      folder of JPEGs and you have a draft post: a single frame, a series or, once you add words, a
+      story.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-semibold">What you get</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5">
+      <li>Daily, series and story posts, with tags and a monthly archive</li>
+      <li>Night mode by default, with a day mode</li>
+      <li>Uncropped responsive images and camera EXIF</li>
+      <li>Keyboard and swipe navigation between posts</li>
+      <li>GPS data removed from photos added with the new post command</li>
+      <li>RSS and social share images</li>
+    </ul>
+
+    <h2 class="mt-10 text-2xl font-semibold">Quick start</h2>
+    <pre class="mt-4 overflow-x-auto rounded-[var(--radius-control)] bg-surface-2 p-4"><code>npm create astro@latest -- --template kokitree/phnom-penh-astro-theme
+npm run new -- ~/Pictures/night-market</code></pre>
+  </article>
+</BaseLayout>
