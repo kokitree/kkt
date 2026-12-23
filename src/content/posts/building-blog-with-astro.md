@@ -7,7 +7,7 @@ draft: false
 
 Starting a new blog with **Astro** gives you the simplicity and speed of a classic static site combined with modern developer ergonomics—without the bloat of app-first frameworks like Next.js or the maintenance overhead of WordPress.
 
-### When *not* to choose Astro
+## When *not* to choose Astro
 
 If your project requires heavy client-side state, real-time dashboards, complex user authentication, or built-in e-commerce/comment backends out of the box, an app-first framework like Next.js—or a traditional CMS like WordPress—will save you time. For a pure writing, photography, or publication-focused blog, though, Astro is hard to beat.
 
@@ -42,7 +42,9 @@ Instead of hunting down third-party plugins for basic publishing features, Astro
 
 Because an Astro blog outputs static files (`dist/`), there is no database to secure, no plugin updates that break your layout, and no monthly server bill. Connecting your GitHub repository to platforms like Cloudflare Pages or Vercel deploys your site to a global edge network for free whenever you push a new Markdown file.
 
-If you are building content-driven, fast, and minimalist sites—like blogs, photo essays, or editorial guides—and want to explore alternatives to Astro, the **3 best alternatives** are:
+## 2 alternatives to Astro [vs 11ty vs Hugo]
+
+If you are building content-driven, fast, and minimalist sites—like blogs, photo essays, or editorial guides—and want to explore alternatives to Astro, the **2 best alternatives** are:
 
 ### 1. Eleventy (11ty)
 
@@ -60,10 +62,9 @@ Written in Go, Hugo is famous for being the fastest static site generator on the
 * **Best for:** Large content archives, multi-language publications (e.g., English and Khmer), or travel/lifestyle guides with hundreds of posts and heavy photo galleries.
 * **Trade-off vs. Astro:** Hugo uses Go templating syntax, which has a steeper learning curve and feels less intuitive than Astro's HTML-first/JSX-like `.astro` components.
 
-### 3. Next.js
 
-If you ever feel limited by static generation and need heavy application features, Next.js (React) is the industry standard for full-stack web apps.
+### Some selected blogs built with Astro
 
-* **Why it’s a great alternative:** It excels when a site needs dynamic user accounts, live databases, API routes, complex search, or personalized dashboards alongside content pages (using Server Components and Static Site Generation).
-* **Best for:** Web apps, membership portals, interactive media players, or large commercial publications with complex dynamic backends.
-* **Trade-off vs. Astro:** It ships significantly more JavaScript to the browser by default and introduces far more complexity (Server Actions, hydration errors, caching rules) than you actually need for a straightforward blog or content site.
+> [luanthony.xyz](luanthony.xyz)
+> [Ky Decker](https://ky.fyi/)
+

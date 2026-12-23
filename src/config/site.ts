@@ -116,13 +116,13 @@ export const site: SiteConfig = {
   ogImage: '/og-default.png',
   theme: { palette: 'kokitree', defaultMode: 'system', showPaletteSwitcher: false, hero: 'default' },
   nav: [
-    { label: 'Themes', href: '/themes' },
     { label: 'Start here', href: '/start-here' },
+    { label: 'Themes', href: '/themes' },
     { label: 'Blog', href: '/blog' },
     { label: 'About', href: '/about' },
   ],
   footerLinks: [
-    { label: 'Need it custom?', href: '/custom' },
+    { label: 'Support us?', href: '/support' },
     { label: 'RSS', href: '/rss.xml' },
   ],
   cta: {
@@ -137,5 +137,5 @@ export const site: SiteConfig = {
     { platform: 'email', label: 'Email', href: 'mailto:hello@kokitree.com' },
   ],
   legal: { owner: 'Kokitree', contactEmail: 'hello@kokitree.com', lastUpdated: '2026-12-21' },
-  footer: { note: 'Made in Phnom Penh.' },
+  footer: { note: 'Made in Phnom Penh, Cambodia.' },
 };
