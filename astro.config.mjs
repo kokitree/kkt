@@ -7,7 +7,7 @@ import { site } from './src/config/site.ts';
 // `site.url` (from src/config/site.ts) powers canonical URLs, OpenGraph tags
 // and the sitemap, so the domain only has to be changed in one place.
 // The kit ships with the seller's support address as a placeholder; remind buyers to swap it.
-if (site.legal.contactEmail === 'alfin.for.work97@gmail.com') {
+if (site.legal.contactEmail === 'Email') {
   console.warn('\x1b[33m[launchdeck] legal.contactEmail in src/config/site.ts is still the kit seller\'s address. Replace it with your own.\x1b[0m');
 }
 
