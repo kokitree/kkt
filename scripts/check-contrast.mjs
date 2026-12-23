@@ -57,8 +57,8 @@ for (const [, name, dark, body] of blocks) {
   console.log(`${label.padEnd(12)} ${checks.length} pairs, tightest margin ${(worst * 100 - 100).toFixed(0)}% above minimum`);
 }
 
-if (blocks.length !== 6) {
-  console.error(`Expected 6 palette blocks, found ${blocks.length}`);
+if (blocks.length !== 2) {
+  console.error(`Expected 2 palette blocks, found ${blocks.length}`);
   process.exit(1);
 }
 process.exit(failures ? 1 : 0);

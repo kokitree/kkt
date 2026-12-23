@@ -8,7 +8,7 @@
  */
 
 /** Palette presets shipped with the kit. Tokens live in src/styles/palettes.css. */
-export const PALETTES = ['ember', 'fjord', 'moss'] as const;
+export const PALETTES = ['kokitree'] as const;
 export type PaletteId = (typeof PALETTES)[number];
 
 export type ColorMode = 'light' | 'dark' | 'system';
@@ -114,7 +114,7 @@ export const site: SiteConfig = {
   url: 'https://kokitree.com',
   locale: 'en_US',
   ogImage: '/og-default.png',
-  theme: { palette: 'ember', defaultMode: 'system', showPaletteSwitcher: false, hero: 'default' },
+  theme: { palette: 'kokitree', defaultMode: 'system', showPaletteSwitcher: false, hero: 'default' },
   nav: [
     { label: 'Themes', href: '/themes' },
     { label: 'Start here', href: '/start-here' },
