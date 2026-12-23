@@ -119,9 +119,10 @@ export const site: SiteConfig = {
     { label: 'Themes', href: '/themes' },
     { label: 'Start here', href: '/start-here' },
     { label: 'Blog', href: '/blog' },
+    { label: 'About', href: '/about' },
   ],
   footerLinks: [
-    { label: 'Support us?', href: '/support' },
+    { label: 'Need it custom?', href: '/custom' },
     { label: 'RSS', href: '/rss.xml' },
   ],
   cta: {

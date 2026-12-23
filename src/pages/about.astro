@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout
+  title="About"
+  description="Kokitree builds free, open-source Astro themes and plain-language guides for your first site. Based in Phnom Penh, Cambodia."
+>
+  <article class="container-page max-w-3xl py-14">
+    <h1 class="text-4xl font-semibold">About Kokitree</h1>
+    <p class="mt-4 text-lg">
+      Kokitree builds free, open-source themes and plain-language guides, made for your first
+      <a href="https://kokitree.com/blog/building-blog-with-astro/">Astro</a> site. We're based in Phnom Penh, Cambodia.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-semibold">Why we make this</h2>
+    <p class="mt-3">
+      Astro is a great way to build a fast, simple website. The first steps can still feel like a lot: a terminal,
+      config files, hosting, a domain. We make themes that work as soon as you install them, and guides that explain
+      each step in everyday words, so you can get a site online and then keep improving it at your own pace.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-semibold">What you'll find here</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5">
+      <li><a href={withBase('/themes')}>Themes</a>: free and open source, starting with Inkline, a minimal blog theme for writers.</li>
+      <li><a href={withBase('/start-here')}>Start here</a>: a step-by-step path from installing the tools to a live site.</li>
+      <li><a href={withBase('/blog')}>Blog</a>: tutorials and notes on building with Astro.</li>
+    </ul>
+
+    <h2 class="mt-10 text-2xl font-semibold">How we work</h2>
+    <p class="mt-3">
+      We keep things small, fast and easy to read. Every theme is free to use and change, and we'd rather explain one
+      thing clearly than list ten features. If our themes and guides have helped you, you can support our work on Gumroad.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-semibold">Need something custom?</h2>
+    <p class="mt-3">
+      We can tailor a theme to your brand or help set up your site. Read about it on the
+      <a href={withBase('/custom')}>custom work page</a>, or write to
+      <a href="mailto:hello@kokitree.com">hello@kokitree.com</a>.
+    </p>
+  </article>
+</BaseLayout>
