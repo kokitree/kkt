@@ -1,0 +1,54 @@
+---
+import { withBase } from '@/lib/url';
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'secondary' | 'ghost';
+type Size = 'md' | 'lg';
+
+type Props = {
+  variant?: Variant;
+  size?: Size;
+  /** Renders an <a> when set, a <button> otherwise. Root-relative paths go through `withBase`. */
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  /** Renders a non-interactive element that reads as unavailable. */
+  disabled?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'class' | 'type' | 'href' | 'disabled'>;
+
+const { variant = 'primary', size = 'md', href, type = 'button', disabled = false, class: className, ...rest } = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-semibold no-underline whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 active:translate-y-px';
+
+const sizes: Record<Size, string> = {
+  md: 'min-h-11 px-4 text-[0.95rem]',
+  lg: 'min-h-12 px-5 text-base',
+};
+
+const variants: Record<Variant, string> = {
+  primary: 'bg-accent text-accent-ink hover:bg-[color-mix(in_oklab,var(--ld-accent)_88%,var(--ld-text))]',
+  secondary: 'border border-border-strong bg-surface text-text hover:bg-surface-2',
+  ghost: 'text-accent-text hover:bg-accent-soft',
+};
+
+const disabledClass = 'cursor-not-allowed border border-dashed border-border-strong bg-transparent text-muted active:translate-y-0';
+
+const classes = [base, sizes[size], disabled ? disabledClass : variants[variant], className];
+---
+
+{
+  disabled ? (
+    <span class:list={classes} aria-disabled="true" {...rest}>
+      <slot />
+    </span>
+  ) : href ? (
+    <a href={withBase(href)} class:list={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

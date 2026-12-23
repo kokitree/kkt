@@ -1,0 +1,84 @@
+---
+export interface TerminalLine {
+  kind: 'command' | 'output' | 'comment';
+  text: string;
+}
+
+interface Props {
+  /** Shown in the title bar and used as the accessible name. */
+  title: string;
+  lines: readonly TerminalLine[];
+  class?: string;
+}
+
+const { title, lines, class: className } = Astro.props;
+const commands = lines
+  .filter((line) => line.kind === 'command')
+  .map((line) => line.text)
+  .join('\n');
+---
+
+<figure
+  class:list={['overflow-hidden rounded-[var(--radius-panel)] border border-border bg-surface-2 text-left', className]}
+  data-terminal
+>
+  <figcaption class="flex items-center justify-between gap-3 border-b border-border py-1 pr-1 pl-4">
+    <span class="truncate font-mono text-xs text-muted">{title}</span>
+    {
+      commands && (
+        <button
+          type="button"
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-3 font-mono text-xs text-muted hover:bg-surface hover:text-text"
+          data-copy={commands}
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="12" rx="2" />
+            <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+          </svg>
+          <span data-copy-label>Copy commands</span>
+        </button>
+      )
+    }
+  </figcaption>
+  <div class="overflow-x-auto p-4 font-mono text-[0.85rem] leading-relaxed sm:text-sm">
+    {
+      lines.map((line) => (
+        <code class="block whitespace-pre">
+          {line.kind === 'command' && (
+            <>
+              <span class="select-none text-accent-text" aria-hidden="true">$&nbsp;</span>
+              <span class="text-text">{line.text}</span>
+            </>
+          )}
+          {line.kind === 'output' && <span class="text-muted">{line.text}</span>}
+          {line.kind === 'comment' && <span class="text-muted italic"># {line.text}</span>}
+        </code>
+      ))
+    }
+  </div>
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-terminal]').forEach((terminal) => {
+    const button = terminal.querySelector<HTMLButtonElement>('[data-copy]');
+    const label = terminal.querySelector<HTMLElement>('[data-copy-label]');
+    const status = terminal.querySelector<HTMLElement>('[data-copy-status]');
+    if (!button || !label || !status) return;
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        label.textContent = 'Copied';
+        status.textContent = 'Commands copied to clipboard';
+      } catch {
+        label.textContent = 'Copy failed';
+        status.textContent = 'Copy failed. Select the commands and copy them manually.';
+      }
+      window.setTimeout(() => {
+        label.textContent = 'Copy commands';
+        status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
