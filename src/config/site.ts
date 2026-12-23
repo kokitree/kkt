@@ -121,7 +121,7 @@ export const site: SiteConfig = {
     { label: 'Blog', href: '/blog' },
   ],
   footerLinks: [
-    { label: 'Need it custom?', href: '/custom' },
+    { label: 'Support us?', href: '/support' },
     { label: 'RSS', href: '/rss.xml' },
   ],
   cta: {

@@ -54,6 +54,8 @@ const structuredData = [websiteLd, ...(jsonLd ? [jsonLd] : [])];
     {hasCanonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
 
