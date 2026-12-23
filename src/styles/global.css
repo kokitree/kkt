@@ -71,6 +71,12 @@
     letter-spacing: -0.015em;
   }
 
+  /* Page and section titles use the brand orange; h3 stays body-coloured. */
+  h1,
+  h2 {
+    color: var(--ld-accent-text);
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -96,6 +102,11 @@
     outline: 3px solid var(--ld-focus);
     outline-offset: 3px;
     border-radius: 4px;
+  }
+
+  /* Plain text links use the brand orange; styled links (buttons, nav) set their own colour. */
+  a:not([class]) {
+    color: var(--ld-accent-text);
   }
 
   a {
