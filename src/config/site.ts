@@ -118,8 +118,12 @@ export const site: SiteConfig = {
   nav: [
     { label: 'Themes', href: '/themes' },
     { label: 'Start here', href: '/start-here' },
+    { label: 'Blog', href: '/blog' },
   ],
-  footerLinks: [{ label: 'Need it custom?', href: '/custom' }],
+  footerLinks: [
+    { label: 'Need it custom?', href: '/custom' },
+    { label: 'RSS', href: '/rss.xml' },
+  ],
   cta: {
     primary: { label: 'Browse themes', href: '/themes' },
     secondary: { label: 'Start here', href: '/start-here' },

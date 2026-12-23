@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts } from '@/lib/posts';
+import { formatDate } from '@/lib/format';
+import { withBase } from '@/lib/url';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Tutorials and notes on building with Astro.">
+  <section class="container-page max-w-3xl py-14">
+    <h1 class="text-4xl font-semibold">Blog</h1>
+    {posts.length === 0 && <p class="mt-6 text-muted">No posts yet.</p>}
+    <ul class="mt-8 divide-y divide-border">
+      {
+        posts.map((post) => (
+          <li class="py-6">
+            <h2 class="text-2xl font-semibold"><a href={withBase(`/blog/${post.id}`)} class="no-underline hover:underline">{post.data.title}</a></h2>
+            <p class="mt-1 text-sm text-muted"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></p>
+            <p class="mt-2">{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
