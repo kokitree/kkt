@@ -1,6 +1,6 @@
 ---
 title: "Starting fresh: building a minimalist blog with Astro"
-description: "Starting fresh with a new blog? Learn why Astro is the ideal choice for a fast, minimalist site—with zero JavaScript bloat, built-in SEO, and easy Markdown publishing."
+description: "Learn why Astro is the ideal choice for a fast, minimalist site—with zero JavaScript bloat, built-in SEO, and easy Markdown publishing."
 pubDate: 2026-12-23
 draft: false
 ---
@@ -65,6 +65,12 @@ Written in Go, Hugo is famous for being the fastest static site generator on the
 
 ### Some selected blogs built with Astro
 
-> [luanthony.xyz](luanthony.xyz)
+> [Cambopeida](https://cambopedia.com/)
+
+> [luanthony.xyz](https://luanthony.xyz/)
+
+> [Cambodiano](https://cambodiano.com/)
+
 > [Ky Decker](https://ky.fyi/)
 
+> [ThaRum](https://tharum.com/)
